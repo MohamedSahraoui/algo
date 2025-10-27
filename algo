@@ -1,0 +1,39 @@
+Algorithm SentenceAnalysis
+
+Variables
+    ch: character
+    length, words, vowels: integer
+    previousChar: character
+
+Begin
+    length := 0
+    words := 1     // because words are separated by one space
+    vowels := 0
+    previousChar := ' '   // helps count words correctly
+
+    Write("Enter a sentence ending with a period:")
+    Read(ch)
+
+    While ch <> '.'
+        length := length + 1
+
+        // Count vowels (both uppercase and lowercase)
+        If ch in ['a','e','i','o','u','A','E','I','O','U'] Then
+            vowels := vowels + 1
+        EndIf
+
+        // Count words (increase when a space is followed by a letter)
+        If (ch = ' ') And (previousChar <> ' ') Then
+            words := words + 1
+        EndIf
+
+        previousChar ← ch
+        Read(ch)
+    EndWhile
+
+    // Display results
+    Write("Sentence length: ", length)
+    Write("Number of words: ", words)
+    Write("Number of vowels: ", vowels)
+
+End
